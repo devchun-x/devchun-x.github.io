@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Something worth discovering — chunya.</title>
+<meta name="claude:search" content="A minimalist editorial follow-to-unlock page for the X account @_devchun. Visitors paste a post link, follow the account, self-confirm, and then reveal a resource link. Light off-white design with black type, similar to a link gate or unlock page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#faf9f6; --ink:#0b0b0b; --mute:#85837e; --line:#e3e1db; --line-strong:#cfccc4; --err:#0b0b0b;
+  --sans:"Geist","Inter","Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;font-feature-settings:"ss01","cv11"}
+.page{min-height:100%;display:flex;flex-direction:column;padding:0 24px}
+header,footer{display:flex;justify-content:space-between;align-items:center;max-width:960px;width:100%;margin:0 auto;padding:28px 0;font-size:13px}
+.mark{font-weight:600;font-size:18px;letter-spacing:-.04em;text-decoration:none;color:var(--ink)}
+.mark i{font-style:normal;color:var(--mute)}
+a.handle,footer span{color:var(--mute);text-decoration:none;letter-spacing:-.005em}
+a.handle:hover{color:var(--ink)}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 0 64px}
+.col{width:100%;max-width:420px}
+.step{display:none;opacity:0;transform:translateY(10px);transition:opacity .45s cubic-bezier(.2,.7,.2,1),transform .45s cubic-bezier(.2,.7,.2,1)}
+.step.on{display:block}
+.step.in{opacity:1;transform:none}
+.step.out{opacity:0;transform:translateY(-6px);transition-duration:.2s}
+.meta{display:flex;align-items:center;gap:14px;margin-bottom:36px}
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-variant-numeric:tabular-nums}
+.bar{display:flex;gap:4px;flex:1;max-width:48px}
+.bar b{flex:1;height:1px;background:var(--line-strong)}
+.bar b.f{background:var(--ink)}
+h1{font-size:clamp(40px,9vw,56px);line-height:1;letter-spacing:-.05em;font-weight:500;margin:0 0 20px}
+p.lede{margin:0 0 32px;font-size:16px;line-height:1.55;color:var(--mute);letter-spacing:-.01em;max-width:36ch}
+input{width:100%;height:52px;padding:0 16px;font:inherit;font-size:15px;letter-spacing:-.01em;color:var(--ink);background:transparent;border:1px solid var(--line-strong);border-radius:6px;outline:0;transition:border-color .2s}
+input::placeholder{color:#b1afa9}
+input:focus{border-color:var(--ink)}
+input[aria-invalid="true"]{border-color:var(--ink)}
+.err{min-height:20px;margin:10px 0 0;font-size:13px;color:var(--mute);letter-spacing:-.005em}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:52px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-size:14px;font-weight:500;letter-spacing:-.005em;text-decoration:none;cursor:pointer;transition:opacity .2s,background .2s,color .2s}
+.btn:hover{opacity:.84}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn.ghost:hover{opacity:1;border-color:var(--ink)}
+.stack{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn:focus-visible,input:focus-visible,a:focus-visible,.back:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.note{margin:20px 0 0;font-size:13px;line-height:1.55;color:var(--mute);letter-spacing:-.005em}
+.back{display:inline-block;margin-top:28px;padding:0;background:none;border:0;font:inherit;font-size:13px;color:var(--mute);cursor:pointer;letter-spacing:-.005em}
+.back:hover{color:var(--ink)}
+.chip{display:flex;justify-content:space-between;gap:16px;align-items:baseline;margin:-8px 0 20px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.chip button{flex:none;background:none;border:0;padding:0;font:inherit;color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong)}
+.reveal{margin:0 0 14px;padding:16px;border:1px solid var(--line);border-radius:6px;font-size:14px;line-height:1.5;letter-spacing:-.01em;word-break:break-all;background:#fff}
+.reveal small{display:block;margin-bottom:6px;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+footer{font-size:12px}
+@media (max-width:480px){.row{grid-template-columns:1fr}.meta{margin-bottom:28px}}
+@media (prefers-reduced-motion:reduce){.step{transition:none;transform:none}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <a class="mark" href="#">chunya<i>.</i></a>
+    <a class="handle" href="https://x.com/_devchun" target="_blank" rel="noopener">@_devchun</a>
+  </header>
+
+  <main><div class="col">
+
+    <section class="step" id="s1" aria-labelledby="h1">
+      <div class="meta"><span class="eyebrow">Step 01 / 03</span><span class="bar"><b class="f"></b><b></b><b></b></span></div>
+      <h1 id="h1">Something worth discovering.</h1>
+      <p class="lede">Paste the link to the post you came across to unlock its resource.</p>
+      <div class="stack">
+        <input id="link" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://x.com/_devchun/status/..." aria-label="Post link" aria-describedby="err">
+        <button class="btn" id="go1" type="button">Continue</button>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+    </section>
+
+    <section class="step" id="s2" aria-labelledby="h2">
+      <div class="meta"><span class="eyebrow">Step 02 / 03</span><span class="bar"><b class="f"></b><b class="f"></b><b></b></span></div>
+      <h1 id="h2">One small step.</h1>
+      <p class="lede">Follow @_devchun on X to unlock the resource. Come back here once you’re done.</p>
+      <div class="chip"><span id="posted"></span><button type="button" id="edit">Change</button></div>
+      <div class="stack">
+        <a class="btn" id="follow" href="https://x.com/_devchun" target="_blank" rel="noopener">Follow @_devchun</a>
+        <button class="btn ghost" id="go2" type="button">I’ve followed — Unlock</button>
+      </div>
+      <p class="note">This is an honour system. X doesn’t let this page verify your follow, so we take your word for it.</p>
+      <button class="back" id="back2" type="button">&larr; Back</button>
+    </section>
+
+    <section class="step" id="s3" aria-labelledby="h3">
+      <div class="meta"><span class="eyebrow">Step 03 / 03</span><span class="bar"><b class="f"></b><b class="f"></b><b class="f"></b></span></div>
+      <h1 id="h3">You’re in.</h1>
+      <p class="lede">Here’s what you came for.</p>
+      <div class="reveal"><small id="rlabel">Resource</small><span id="rurl"></span></div>
+      <div class="row">
+        <a class="btn" id="open" href="#" target="_blank" rel="noopener noreferrer">Open resource</a>
+        <button class="btn ghost" id="copy" type="button">Copy link</button>
+      </div>
+      <button class="back" id="back3" type="button">&larr; Back</button>
+    </section>
+
+  </div></main>
+
+  <footer><span>chunya.</span><span>Made by @_devchun</span></footer>
+</div>
+
+<script>
+/* ---------- CONFIGURE YOUR CAMPAIGNS ----------
+   Each campaign page gets its own destination. Share a page as:
+   <this page's link>#claude-oss   (letters, digits, hyphens only)
+   Anything without a matching #name uses "default". */
+var CAMPAIGNS = {
+  "default":    { label: "Resource",   url: "https://example.com/your-resource" },
+  "claude-oss": { label: "Claude for open source", url: "https://claude.com/contact-sales/claude-for-oss" }
+};
+var REQUIRE_HANDLE = "_devchun"; // set to "" to accept a post from any X account
+
+var $ = function(id){ return document.getElementById(id); };
+var state = { step: 1, post: "", confirmed: false };
+var busy = false;
+
+function campaign(){
+  var k = (location.hash || "").replace("#","");
+  return CAMPAIGNS[k] || CAMPAIGNS["default"];
+}
+
+function parsePost(v){
+  v = (v || "").trim();
+  var m = v.match(/^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})\/status\/(\d{5,25})(?:[\/?#].*)?$/i);
+  if (!m) return null;
+  if (REQUIRE_HANDLE && m[1].toLowerCase() !== REQUIRE_HANDLE.toLowerCase()) return { wrong: true };
+  return { url: "https://x.com/" + m[1] + "/status/" + m[2] };
+}
+
+function show(n){
+  if (busy || n === state.step && document.querySelector(".step.on")) return;
+  var cur = document.querySelector(".step.on"), next = $("s" + n);
+  state.step = n;
+  var swap = function(){
+    if (cur){ cur.classList.remove("on","in","out"); }
+    next.classList.add("on");
+    void next.offsetWidth;
+    next.classList.add("in");
+    busy = false;
+    var f = next.querySelector("input, .btn");
+    if (f && n !== 3) { try { f.focus({preventScroll:true}); } catch(e){} }
+  };
+  if (cur){ busy = true; cur.classList.add("out"); setTimeout(swap, 200); } else swap();
+}
+
+function next1(){
+  var r = parsePost($("link").value), e = $("err"), i = $("link");
+  if (!r || r.wrong){
+    i.setAttribute("aria-invalid","true");
+    e.textContent = r && r.wrong
+      ? "That post isn’t from @" + REQUIRE_HANDLE + ". Paste a link to one of its posts."
+      : "Enter a valid X post link, like https://x.com/_devchun/status/123…";
+    return;
+  }
+  i.removeAttribute("aria-invalid"); e.textContent = "";
+  state.post = r.url;
+  $("posted").textContent = r.url.replace("https://","");
+  show(2);
+}
+
+function unlock(){
+  var c = campaign();
+  state.confirmed = true;
+  $("rlabel").textContent = c.label;
+  $("rurl").textContent = c.url;
+  $("open").href = c.url;
+  show(3);
+}
+
+function copyText(t){
+  if (navigator.clipboard && window.isSecureContext){
+    return navigator.clipboard.writeText(t);
+  }
+  return Promise.reject();
+}
+function fallbackCopy(t){
+  var a = document.createElement("textarea");
+  a.value = t; a.setAttribute("readonly",""); a.style.position = "fixed"; a.style.opacity = "0";
+  document.body.appendChild(a); a.select();
+  var ok = false;
+  try { ok = document.execCommand("copy"); } catch(e){}
+  document.body.removeChild(a);
+  return ok;
+}
+function copy(){
+  var t = campaign().url, b = $("copy");
+  var done = function(ok){
+    b.textContent = ok ? "Copied" : "Press Ctrl/⌘ + C";
+    setTimeout(function(){ b.textContent = "Copy link"; }, 1800);
+  };
+  copyText(t).then(function(){ done(true); }, function(){ done(fallbackCopy(t)); });
+}
+
+$("go1").onclick = next1;
+$("link").addEventListener("keydown", function(e){ if (e.key === "Enter") next1(); });
+$("link").addEventListener("input", function(){ $("err").textContent = ""; this.removeAttribute("aria-invalid"); });
+$("go2").onclick = unlock;
+$("edit").onclick = $("back2").onclick = function(){ show(1); };
+$("back3").onclick = function(){ show(2); };
+$("copy").onclick = copy;
+window.addEventListener("hashchange", function(){
+  if (state.confirmed){ var c = campaign(); $("rlabel").textContent = c.label; $("rurl").textContent = c.url; $("open").href = c.url; }
+});
+show(1);
+</script>
+</body>
+</html>
