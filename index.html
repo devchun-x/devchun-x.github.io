@@ -116,12 +116,17 @@ footer{font-size:12px}
 
 <script>
 /* ---------- CONFIGURE YOUR CAMPAIGNS ----------
-   Each campaign page gets its own destination. Share a page as:
-   <this page's link>#claude-oss   (letters, digits, hyphens only)
-   Anything without a matching #name uses "default". */
+   1) POSTS: the post link a visitor pastes decides the destination.
+      Add one line per post. The key is the number at the end of the post link
+      (x.com/_devchun/status/THIS_NUMBER).
+   2) CAMPAIGNS: optional backup, chosen by a #name on the page link.
+   3) "default" is used when nothing else matches. */
+var POSTS = {
+  "1234567890123456789": { label: "FMHY — the free stuff index", url: "https://fmhy.net" }
+};
 var CAMPAIGNS = {
-  "default":    { label: "Resource",   url: "https://example.com/your-resource" },
-  "claude-oss": { label: "Claude for open source", url: "https://claude.com/contact-sales/claude-for-oss" }
+  "default": { label: "@_devchun", url: "https://x.com/_devchun" },
+  "fmhy":    { label: "FMHY — the free stuff index", url: "https://fmhy.net" }
 };
 var REQUIRE_HANDLE = "_devchun"; // set to "" to accept a post from any X account
 
@@ -129,7 +134,13 @@ var $ = function(id){ return document.getElementById(id); };
 var state = { step: 1, post: "", confirmed: false };
 var busy = false;
 
+function postId(){
+  var m = (state.post || "").match(/status\/(\d+)/);
+  return m ? m[1] : "";
+}
 function campaign(){
+  var p = POSTS[postId()];
+  if (p) return p;
   var k = (location.hash || "").replace("#","");
   return CAMPAIGNS[k] || CAMPAIGNS["default"];
 }
