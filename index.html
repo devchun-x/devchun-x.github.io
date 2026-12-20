@@ -48,6 +48,8 @@ input[aria-invalid="true"]{border-color:var(--ink)}
 .btn:hover{opacity:.84}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
 .btn.ghost:hover{opacity:1;border-color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:not-allowed;border-color:var(--line-strong)}
+.btn.ghost:disabled:hover{border-color:var(--line-strong)}
 .stack{display:grid;gap:10px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btn:focus-visible,input:focus-visible,a:focus-visible,.back:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
@@ -91,9 +93,9 @@ footer{font-size:12px}
       <div class="chip"><span id="posted"></span><button type="button" id="edit">Change</button></div>
       <div class="stack">
         <a class="btn" id="follow" href="https://x.com/_devchun" target="_blank" rel="noopener">Follow @_devchun</a>
-        <button class="btn ghost" id="go2" type="button">I’ve followed — Unlock</button>
+        <button class="btn ghost" id="go2" type="button" disabled>I’ve followed — Unlock</button>
       </div>
-      <p class="note">This is an honour system. X doesn’t let this page verify your follow, so we take your word for it.</p>
+      <p class="note">The unlock button activates once you open the follow page. This is an honour system. X doesn’t let this page verify your follow, so we take your word for it.</p>
       <button class="back" id="back2" type="button">&larr; Back</button>
     </section>
 
@@ -122,7 +124,7 @@ footer{font-size:12px}
    2) CAMPAIGNS: optional backup, chosen by a #name on the page link.
    3) "default" is used when nothing else matches. */
 var POSTS = {
-  "2134640926568185960": { label: "FMHY — the free stuff index", url: "https://fmhy.net" }
+  "1234567890123456789": { label: "FMHY — the free stuff index", url: "https://fmhy.net" }
 };
 var CAMPAIGNS = {
   "default": { label: "@_devchun", url: "https://x.com/_devchun" },
@@ -221,6 +223,7 @@ $("go1").onclick = next1;
 $("link").addEventListener("keydown", function(e){ if (e.key === "Enter") next1(); });
 $("link").addEventListener("input", function(){ $("err").textContent = ""; this.removeAttribute("aria-invalid"); });
 $("go2").onclick = unlock;
+$("follow").addEventListener("click", function(){ $("go2").disabled = false; });
 $("edit").onclick = $("back2").onclick = function(){ show(1); };
 $("back3").onclick = function(){ show(2); };
 $("copy").onclick = copy;
